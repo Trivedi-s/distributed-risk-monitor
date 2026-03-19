@@ -1,0 +1,55 @@
+version: "3.9"
+
+services:
+
+  transaction:
+    build: ./services/transaction
+    ports:
+      - "8001:8001"
+    networks:
+      - risk-net
+
+  fraud:
+    build: ./services/fraud
+    ports:
+      - "8002:8002"
+    networks:
+      - risk-net
+
+  risk:
+    build: ./services/risk
+    ports:
+      - "8003:8003"
+    networks:
+      - risk-net
+    # uncomment when Dhyan adds Redis
+    # environment:
+    #   - REDIS_ADDR=redis:6379
+    # depends_on:
+    #   - redis
+
+  compliance:
+    build: ./services/compliance
+    ports:
+      - "8004:8004"
+    networks:
+      - risk-net
+
+  analytics:
+    build: ./services/analytics
+    ports:
+      - "8005:8005"
+    networks:
+      - risk-net
+
+  # uncomment when Dhyan is ready to add Redis locally
+  # redis:
+  #   image: redis:7-alpine
+  #   ports:
+  #     - "6379:6379"
+  #   networks:
+  #     - risk-net
+
+networks:
+  risk-net:
+    driver: bridge
